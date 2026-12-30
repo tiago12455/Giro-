@@ -155,7 +155,7 @@ areas=g?lerKML(g):base.map(([nome,t])=>({nome,polis:[{buracos:[],fora:t.split(' 
 desenhar();
 const limite=L.latLngBounds(base.flatMap(([,t])=>t.split(' ').map(v=>{const [x,y]=v.split(',').map(Number);return [38.7545-(y-595)*0.0000875,-9.2457+(x-460)*0.000112]})));
 mapa.fitBounds(limite);mapa.setMaxBounds(limite.pad(.15));mapa.options.maxBoundsViscosity=1;mapa.setMinZoom(mapa.getBoundsZoom(limite));
-L.polygon([[[39.5,-10],[39.5,-8.5],[38,-8.5],[38,-10]],...areas.flatMap(a=>a.polis.map(p=>p.fora))],{stroke:false,fillColor:'#1a2333',fillOpacity:.6,interactive:false}).addTo(mapa);
+L.polygon([[[39.5,-10],[39.5,-8.5],[38,-8.5],[38,-10]],...areas.flatMap(a=>a.polis.map(p=>p.fora))],{stroke:false,fillColor:'#e8ecf2',fillOpacity:1,interactive:false,renderer:L.svg({padding:2})}).addTo(mapa);
 </script>
 </body>
 </html>
