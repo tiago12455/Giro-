@@ -103,7 +103,7 @@ $('f').onsubmit=async e=>{
   const q=$('q').value.trim();if(!q)return;
   const r=$('res');r.className='';r.textContent='A procurar…';$('lista').replaceChildren();$('nav').replaceChildren();
   try{
-    const resp=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=pt&limit=5&viewbox=-9.27,38.795,-9.18,38.715&bounded=1&q='+encodeURIComponent(q));
+    const resp=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=pt&limit=5&viewbox=-9.35,38.85,-9.10,38.68&q='+encodeURIComponent(q));
     if(!resp.ok)throw 0;
     const d=await resp.json();
     if(!d.length){r.textContent='Não encontrei. Tente sem o número ou toque no mapa.';return}
@@ -153,9 +153,7 @@ const base=[['São Brás + Mina (aprox.)','483,165 540,157 590,190 648,190 640,2
 const g=ler('kml');
 areas=g?lerKML(g):base.map(([nome,t])=>({nome,polis:[{buracos:[],fora:t.split(' ').map(v=>{const [x,y]=v.split(',').map(Number);return [38.7545-(y-595)*0.0000875,-9.2457+(x-460)*0.000112]})}]}));
 desenhar();
-const limite=L.latLngBounds(base.flatMap(([,t])=>t.split(' ').map(v=>{const [x,y]=v.split(',').map(Number);return [38.7545-(y-595)*0.0000875,-9.2457+(x-460)*0.000112]})));
-mapa.fitBounds(limite);mapa.setMaxBounds(limite.pad(.15));mapa.options.maxBoundsViscosity=1;mapa.setMinZoom(mapa.getBoundsZoom(limite));
-L.polygon([[[39.5,-10],[39.5,-8.5],[38,-8.5],[38,-10]],...areas.flatMap(a=>a.polis.map(p=>p.fora))],{stroke:false,fillColor:'#e8ecf2',fillOpacity:1,interactive:false,renderer:L.svg({padding:2})}).addTo(mapa);
+if(areas.length)mapa.fitBounds(areas.flatMap(a=>a.polis.flatMap(p=>p.fora)));
 </script>
 </body>
 </html>
